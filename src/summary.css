@@ -1,0 +1,94 @@
+/* Compact "summary booklet" layer: everything is scoped to .sum so the other pages are unaffected. */
+.sum { font-size: 15.5px; line-height: 1.78; }
+.sum .mast h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.sum .chapter + .chapter { margin-top: 44px; }
+.sum .ch-head { margin-bottom: 10px; padding-bottom: 8px; }
+.sum .chapter h1 { font-size: clamp(1.6rem, 3.4vw, 2.05rem); }
+.sum h2 { font-size: 1.2rem; margin: 1.6em 0 .45em; }
+.sum h3 { font-size: 1.02rem; margin: 1.2em 0 .3em; }
+.sum p { margin: 0 0 .55em; }
+.sum ul, .sum ol { margin: 0 0 .6em; padding-inline-start: 1.3em; }
+.sum li { margin: .12em 0; }
+.sum .eq { margin: .35em 0 .45em; }
+.sum table { font-size: .87rem; line-height: 1.62; }
+.sum th, .sum td { padding: 4px 8px; }
+.sum .tw { margin: .7em 0 .9em; }
+.sum .slides { font-size: .7rem; padding: 0 8px; }
+.sum .nsmall { font-size: .86rem; color: var(--ink-2); }
+.sum ol.cols2 { columns: 2; column-gap: 28px; }
+.sum ol.cols2 li { break-inside: avoid; }
+.sum ul.gloss { list-style: none; padding: 0; font-size: .85rem; line-height: 1.55; }
+.sum ul.gloss.cols3 { columns: 3; column-gap: 20px; }
+.sum ul.gloss li { break-inside: avoid; margin: .1em 0; }
+.sum ul.gloss li { direction: ltr; text-align: left; unicode-bidi: plaintext; }
+
+.sum .formula td:nth-child(2) { direction: rtl; text-align: start; }
+
+.sum .formula .m, .sum .formula .m .katex { white-space: nowrap; }
+.sum .eq { font-size: .96em; }
+
+/* figure rows */
+.figrow { display: flex; flex-wrap: wrap; gap: 10px 12px; justify-content: center; align-items: flex-start; margin: .7em 0 .9em; }
+.figrow figure { flex: 1 1 calc(50% - 12px); max-width: calc(50% - 6px); min-width: 0; margin: 0; }
+.figrow.one figure { flex-basis: 64%; max-width: 64%; }
+.figrow.full figure { flex-basis: 100%; max-width: 100%; }
+.figrow figure > svg.g { width: 100%; max-width: none; height: auto; }
+.figrow figcaption { font-size: .76rem; line-height: 1.55; margin-top: 3px; }
+.figrow .panels { gap: 8px; flex-wrap: nowrap; }
+.figrow .panel { flex: 1 1 0; max-width: none; min-width: 0; }
+.figrow.full .panel { max-width: 330px; }
+.figrow .pcap { font-size: .7rem; }
+.panels.mini { gap: 6px; }
+.panels.mini .pcap { font-size: .66rem; line-height: 1.4; }
+figure[data-fig="value_stick4"] { margin-inline: auto; }
+@media (max-width: 560px) {
+  .figrow figure, .figrow.one figure { flex-basis: 100%; max-width: 100%; }
+  .figrow .panels { flex-wrap: wrap; }
+  .figrow .panel, .figrow.full .panel { flex: 1 1 44%; }
+  .sum ol.cols2, .sum ul.gloss.cols3 { columns: 1; }
+}
+/* a little larger chart text, since figures are shown smaller */
+.sum svg.g text { font-size: 13.5px; }
+.sum svg.g .tl { font-size: 12.5px; } .sum svg.g .tsm { font-size: 13px; }
+.sum svg.g .axl { font-size: 13px; } .sum svg.g .tk { font-size: 13.5px; }
+
+@media print {
+  .book.sum { font-size: 8.9pt; line-height: 1.62; }
+  .sum .chapter { break-before: auto; margin-top: 7mm; }
+  .sum .chapter:first-of-type { margin-top: 0; }
+  .sum .ch-head { break-after: avoid; }
+  .sum h2 { font-size: 11.6pt; margin: 1.1em 0 .35em; }
+  .sum h3 { font-size: 10pt; }
+  .sum .chapter h1 { font-size: 17pt; }
+  .sum table { font-size: 8.2pt; line-height: 1.5; }
+  .sum th, .sum td { padding: 2px 5px; }
+  .sum .tw { margin: .45em 0 .6em; }
+  .sum tr { break-inside: avoid; }
+  .sum .tw, .sum .eq { overflow: visible; }
+  #sm2, #sm3, #sm4, #sm5, #sm6 { break-before: page; margin-top: 0; }
+  .sum .ch-head { break-inside: avoid; }
+  .sum .figrow { break-inside: avoid; margin: .5em 0 .6em; gap: 4px 8px; }
+  .sum .figrow figure { break-inside: avoid; }
+  .sum .figrow figcaption { font-size: 7.4pt; }
+  .sum .figrow .pcap { font-size: 6.8pt; }
+  .sum .figrow.one figure { flex-basis: 58%; max-width: 58%; }
+  .sum .figrow.full .panel { max-width: 56mm; }
+  .sum .slides { font-size: 6.5pt; }
+  .sum .nsmall { font-size: 8pt; }
+  .sum ul.gloss { font-size: 7.6pt; }
+  .sum ul.gloss.cols3 { columns: 4; column-gap: 14px; }
+  .sum figure[data-fig="value_stick4"] { max-width: 64%; }
+  .sum figure[data-fig="value_stick"] { max-width: 44%; flex-basis: 44%; }
+  #sm6 { font-size: 8.4pt; line-height: 1.5; }
+  #sm6 table { font-size: 7.8pt; line-height: 1.42; }
+  #sm6 .tw { margin: .3em 0 .4em; }
+  #sm6 th, #sm6 td { padding: 1px 5px; }
+  #sm6 .ch-head { margin-bottom: 4px; padding-bottom: 4px; }
+  #sm6 .eq, #sm6 .m { font-size: .96em; }
+  #sm6 h2 { margin-top: .7em; margin-bottom: .25em; }
+  #sm6 ul.gloss { font-size: 7.1pt; line-height: 1.38; }
+  #sm6 ol, #sm6 ul { margin-bottom: .3em; }
+  #sm6 li { margin: 0; }
+  .sum figure[data-fig="circular"], .sum figure[data-fig="ppf"] { max-width: 54%; flex-basis: 54%; }
+  .sum svg.g text { font-size: 13.5px; }
+}

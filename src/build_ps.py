@@ -87,6 +87,7 @@ def web(cfg, content, entries, name):
 <div class="actions web-only">
 <a class="btn primary" href="{cfg['pdf']}" target="_blank" rel="noopener">نسخه PDF</a>
 <a class="btn" href="../">جزوه اقتصاد خرد</a>
+<a class="btn" href="../kholase/">خلاصه جزوه</a>
 {others}
 </div>
 </div>

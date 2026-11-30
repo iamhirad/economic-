@@ -4,6 +4,7 @@
 
 - **نسخه PDF:** [`jozve-mabani-eghtesad.pdf`](jozve-mabani-eghtesad.pdf) (۱۱۵ صفحه، راست‌به‌چپ، با فهرست صفحه‌دار و بوکمارک)
 - **نسخه وب:** https://iamhirad.github.io/economic-/ (با فهرست کناری، حالت تیره، و پاسخ‌های بازشونده)
+- **خلاصه جزوه (۱۶ صفحه):** https://iamhirad.github.io/economic-/kholase/ ([PDF](kholase/kholase.pdf))
 - **پاسخ تمرین سری اول:** https://iamhirad.github.io/economic-/ps01/ ([PDF](ps01/ps01-pasokh.pdf))
 - **پاسخ تمرین سری دوم:** https://iamhirad.github.io/economic-/ps02/ ([PDF](ps02/ps02-pasokh.pdf))
 - **پاسخ تمرین سری سوم:** https://iamhirad.github.io/economic-/ps03/ ([PDF](ps03/ps03-pasokh.pdf))
@@ -39,4 +40,5 @@ python3 build_ps.py ps02    # صفحه و PDF پاسخ تمرین سری دوم 
 python3 build_ps.py ps03    # پاسخ تمرین سری سوم (منبع: src/ps/ps03.html)
 python3 build_ps.py fasl5-masahat  # راهنمای مساحت‌های فصل ۵ (منبع: src/guides/fasl5-masahat.html)
 python3 build_ps.py --no-pdf  # فقط صفحه‌های وب همه تمرین‌ها (بدون ساخت دوباره PDF)
+python3 build_summary.py    # خلاصه جزوه (منبع: src/summary/summary.html)
 ```

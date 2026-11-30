@@ -52,10 +52,18 @@ def svg_text(x, y, s, cls='', anchor='middle', extra=''):
     return f'<text{c} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"{d}{extra}>{s}</text>'
 
 
+def compact():
+    return Graph.SCALE < 1
+
+
 class Graph:
+    SCALE = 1.0   # <1 shrinks the plot area (labels keep their size): used for the summary booklet
+
     def __init__(self, xmax, ymax, w=500, h=350, xmin=0, ymin=0,
                  ml=58, mr=30, mt=30, mb=46,
                  xlabel='مقدار', ylabel='قیمت', title=''):
+        if Graph.SCALE != 1.0:
+            w, h = w * Graph.SCALE, h * Graph.SCALE
         self.xmin, self.xmax, self.ymin, self.ymax = xmin, xmax, ymin, ymax
         self.w, self.h, self.ml, self.mr, self.mt, self.mb = w, h, ml, mr, mt, mb
         self.xlabel, self.ylabel, self.title = xlabel, ylabel, title
@@ -176,7 +184,10 @@ def fig_ppf():
     g.fn(f, 0, 100, 'k', 120)
     for name, x, y, cls in [('A', 40, 45, 'dot'), ('B', 60, f(60), 'dot'), ('C', 80, f(80), 'dot'), ('D', 85, 85, 'dotx')]:
         g.dot(x, y, cls)
-        g.text(x, y, mi(name), '', 'start', 8, -6)
+        if compact() and name == 'D':
+            g.text(x, y, mi(name), '', 'end', -9, -4)
+        else:
+            g.text(x, y, mi(name), '', 'start', 8, -6)
     g.guide(60, f(60))
     g.guide(80, f(80))
     g.ticky(f(60), fa(80))
@@ -184,8 +195,14 @@ def fig_ppf():
     g.tickx(60, fa(60))
     g.tickx(80, fa(80))
     g.ptext(g.X(30), g.Y(25), 'قابل تولید ولی ناکارا', 'tsm')
-    g.text(85, 85, 'دست‌نیافتنی', 'tsm', 'middle', 0, 22)
-    g.text(70, 95, 'مرز امکانات تولید', 'tk', 'start', 0, 0)
+    if compact():
+        g.text(85, 85, 'دست‌نیافتنی', 'tsm', 'start', 12, 4)
+    else:
+        g.text(85, 85, 'دست‌نیافتنی', 'tsm', 'middle', 0, 22)
+    if compact():
+        g.text(2, 104, 'مرز امکانات تولید', 'tk', 'start', 6, 0)
+    else:
+        g.text(70, 95, 'مرز امکانات تولید', 'tk', 'start', 0, 0)
     return g.svg('مرز امکانات تولید')
 
 
@@ -359,7 +376,10 @@ def fig_supply_shift():
     g.fn(lambda q: 1 + 0.9 * (q + 2), 0, 7.5, 'k2s')
     g.text(9.5, 1 + 0.9 * 9.5, mi('S'), 'ts', 'start', 4, 4)
     g.text(7.5, 1 + 0.9 * 9.5, 'کاهش عرضه', 'tsm', 'end', -6, -4)
-    g.text(8.5, 1 + 0.9 * 6.5, 'افزایش عرضه', 'tsm', 'start', 12, 4)
+    if compact():
+        g.text(7.4, 1 + 0.9 * 5.4, 'افزایش عرضه', 'tsm', 'middle', 0, 26)
+    else:
+        g.text(8.5, 1 + 0.9 * 6.5, 'افزایش عرضه', 'tsm', 'start', 12, 4)
     g.arrow(5, 1 + 0.9 * 5, 3.3, 1 + 0.9 * 5, 'arr')
     g.arrow(5, 1 + 0.9 * 5 - 0.4, 6.7, 1 + 0.9 * 5 - 0.4, 'arr')
     return g.svg('جابه‌جایی منحنی عرضه')
@@ -461,10 +481,11 @@ def fig_tr_curve():
     g.tickx(4.5, fa(4.5)); g.ticky(202.5, fa(202.5))
     for p in (1, 2, 3, 6, 7, 8, 9):
         g.tickx(p, fa(p))
-    g.text(2.55, 95, 'ناحیه کم‌کشش', 'tk')
-    g.text(2.55, 75, 'افزایش قیمت، درآمد را زیاد می‌کند', 'tsm')
-    g.text(6.5, 95, 'ناحیه باکشش', 'tk')
-    g.text(6.5, 75, 'افزایش قیمت، درآمد را کم می‌کند', 'tsm')
+    g.text(2.3 if compact() else 2.55, 95, 'کم‌کشش', 'tk')
+    g.text(6.7 if compact() else 6.5, 95, 'باکشش', 'tk')
+    if not compact():
+        g.text(2.55, 75, 'افزایش قیمت، درآمد را زیاد می‌کند', 'tsm')
+        g.text(6.5, 75, 'افزایش قیمت، درآمد را کم می‌کند', 'tsm')
     return g.svg('درآمد کل بر حسب قیمت')
 
 
@@ -563,12 +584,13 @@ def fig_step_demand():
     g.line(0, 60, 4.7, 60, 'pl', 'mid')
     names = ['علی', 'سارا', 'رضا', 'مریم']
     for i, (v, n) in enumerate(zip(wtp, names)):
-        g.text(i + 0.5, v, f'{n} ({fa(v)})', 'tsm', 'middle', 0, -7)
+        g.text(i + 0.5, v, n if compact() else f'{n} ({fa(v)})', 'tsm', 'middle', 0, -7)
         g.tickx(i + 1, fa(i + 1))
         g.ticky(v, fa(v))
     g.ticky(60, fa(60))
     g.text(4.7, 60, 'قیمت = ۶۰', 'tsm', 'end', 0, -6)
-    g.text(1.5, 64, 'مازاد مصرف‌کننده = ۷۰', 'tsm', 'start', 0, 0)
+    if not compact():
+        g.text(1.5, 64, 'مازاد مصرف‌کننده = ۷۰', 'tsm', 'start', 0, 0)
     return g.svg('منحنی تقاضای پله‌ای')
 
 
@@ -578,8 +600,11 @@ def fig_cs_linear():
     draw_base(g)
     g.guide(3000, 500); g.dot(3000, 500)
     g.ticky(500, fa(500)); g.ticky(800, fa(800)); g.tickx(3000, fa(3000))
-    g.text(900, 590, 'مازاد مصرف‌کننده', 'tsm', 'middle')
-    g.text(900, 548, '۴۵۰٬۰۰۰', 'tsm', 'middle')
+    if compact():
+        g.text(900, 610, 'CS', 'tk', 'middle')
+    else:
+        g.text(900, 590, 'مازاد مصرف‌کننده', 'tsm', 'middle')
+        g.text(900, 548, '۴۵۰٬۰۰۰', 'tsm', 'middle')
     return g.svg('مازاد مصرف‌کننده')
 
 
@@ -589,8 +614,11 @@ def fig_ps_linear():
     draw_base(g)
     g.guide(3000, 500); g.dot(3000, 500)
     g.ticky(500, fa(500)); g.ticky(200, fa(200)); g.tickx(3000, fa(3000))
-    g.text(900, 430, 'مازاد تولیدکننده', 'tsm', 'middle')
-    g.text(900, 388, '۴۵۰٬۰۰۰', 'tsm', 'middle')
+    if compact():
+        g.text(900, 400, 'PS', 'tk', 'middle')
+    else:
+        g.text(900, 430, 'مازاد تولیدکننده', 'tsm', 'middle')
+        g.text(900, 388, '۴۵۰٬۰۰۰', 'tsm', 'middle')
     return g.svg('مازاد تولیدکننده')
 
 
@@ -604,10 +632,15 @@ def fig_cs_change():
     g.guide(3000, 500); g.guide(4000, 400)
     g.ticky(500, mi('P', '0') ); g.ticky(400, mi('P', '1'))
     g.tickx(3000, fa(3000)); g.tickx(4000, fa(4000))
-    g.text(900, 570, 'CS اولیه', 'tsm')
-    g.text(1500, 440, 'افزوده برای خریداران قبلی: ۳۰۰٬۰۰۰', 'tsm')
-    g.text(3350, 330, 'خریداران جدید: ۵۰٬۰۰۰', 'tsm', 'start')
-    g.arrow(3550, 360, 3300, 420, 'arr2', head=6)
+    g.text(900, 600, 'CS', 'tk')
+    if compact():
+        g.text(1500, 450, 'مستطیل', 'tsm')
+        g.text(3500, 350, 'مثلث', 'tsm', 'start')
+        g.arrow(3550, 380, 3300, 430, 'arr2', head=6)
+    else:
+        g.text(1500, 440, 'افزوده برای خریداران قبلی: ۳۰۰٬۰۰۰', 'tsm')
+        g.text(3350, 330, 'خریداران جدید: ۵۰٬۰۰۰', 'tsm', 'start')
+        g.arrow(3550, 360, 3300, 420, 'arr2', head=6)
     return g.svg('تغییر مازاد مصرف‌کننده')
 
 
@@ -621,10 +654,15 @@ def fig_ps_change():
     g.guide(3000, 500); g.guide(4000, 600)
     g.ticky(500, mi('P', '0')); g.ticky(600, mi('P', '1'))
     g.tickx(3000, fa(3000)); g.tickx(4000, fa(4000))
-    g.text(900, 410, 'PS اولیه', 'tsm')
-    g.text(1500, 540, 'افزوده برای تولیدکنندگان قبلی: ۳۰۰٬۰۰۰', 'tsm')
-    g.text(4100, 700, 'تولیدکنندگان جدید: ۵۰٬۰۰۰', 'tsm', 'start')
-    g.arrow(4300, 680, 3450, 585, 'arr2', head=6)
+    g.text(900, 400, 'PS', 'tk')
+    if compact():
+        g.text(1500, 550, 'مستطیل', 'tsm')
+        g.text(4300, 690, 'مثلث', 'tsm', 'start')
+        g.arrow(4400, 670, 3550, 600, 'arr2', head=6)
+    else:
+        g.text(1500, 540, 'افزوده برای تولیدکنندگان قبلی: ۳۰۰٬۰۰۰', 'tsm')
+        g.text(4100, 700, 'تولیدکنندگان جدید: ۵۰٬۰۰۰', 'tsm', 'start')
+        g.arrow(4300, 680, 3450, 585, 'arr2', head=6)
     return g.svg('تغییر مازاد تولیدکننده')
 
 
@@ -760,8 +798,9 @@ def fig_tax(on='seller'):
         g.ticky(v, fa(v))
     g.tickx(2500, fa(2500)); g.tickx(3000, fa(3000), dy=14)
     g.dot(2500, 550); g.dot(2500, 450); g.dot(3000, 500, 'dots')
-    g.text(1250, 525, 'سهم خریداران', 'tl', 'middle', 0, 4)
-    g.text(1250, 475, 'سهم فروشندگان', 'tl', 'middle', 0, 4)
+    if not compact():
+        g.text(1250, 525, 'سهم خریداران', 'tl', 'middle', 0, 4)
+        g.text(1250, 475, 'سهم فروشندگان', 'tl', 'middle', 0, 4)
     g.text(2650, 500, 'DWL', 'tsm', 'middle', 0, 4)
     return g.svg('مالیات بر ' + ('فروشنده' if on == 'seller' else 'خریدار'))
 
@@ -837,7 +876,10 @@ def fig_laffer():
         g2.ticky(v, fa(v))
     g2.guide(300, 450); g2.dot(300, 450)
     g2.guide(100, 250); g2.guide(500, 250)
-    g2.text(200, 40, 'محدوده عادی', 'tsm'); g2.text(400, 40, 'محدوده بازدارنده', 'tsm')
+    if compact():
+        g2.text(170, 40, 'عادی', 'tsm'); g2.text(450, 40, 'بازدارنده', 'tsm')
+    else:
+        g2.text(200, 40, 'محدوده عادی', 'tsm'); g2.text(400, 40, 'محدوده بازدارنده', 'tsm')
     return panels((g1.svg('زیان رفاهی و نرخ مالیات'), 'الف) زیان رفاهی با مربع نرخ مالیات زیاد می‌شود'),
                   (g2.svg('منحنی لافر'), 'ب) منحنی لافر: درآمد اول زیاد و بعد کم می‌شود'))
 
@@ -860,8 +902,11 @@ def fig_subsidy():
         g.tickx(v, fa(v))
     g.dot(60, 60, 'dots'); g.dot(90, 75); g.dot(90, 45)
     g.arrow(120, 88, 120, 62, 'arr')
-    g.text(120, 75, 'یارانه ۳۰', 'tsm', 'end', -8, 4)
-    g.text(22, 50, 'هزینه دولت = ۲٬۷۰۰', 'tsm')
+    if compact():
+        g.text(120, 75, 'یارانه', 'tsm', 'end', -8, 4)
+    else:
+        g.text(120, 75, 'یارانه ۳۰', 'tsm', 'end', -8, 4)
+        g.text(22, 50, 'هزینه دولت = ۲٬۷۰۰', 'tsm')
     g.text(81, 60, 'DWL', 'tsm', 'middle', 0, 4)
     return g.svg('یارانه به تولیدکننده')
 
@@ -884,9 +929,11 @@ def fig_quota():
     for v in (30, 60, 90, 120, 150, 180):
         g.tickx(v, fa(v))
     g.dot(60, 75); g.dot(60, 30); g.dot(90, 45, 'dots')
-    g.text(30, 62, 'سود اضافه تولیدکننده = ۱٬۸۰۰', 'tsm')
-    g.text(150, 68, 'زیان رفاهی = ۶۷۵', 'tsm')
-    g.arrow(130, 66, 72, 55, 'arr2', head=6)
+    if not compact():
+        g.text(30, 62, 'سود اضافه تولیدکننده = ۱٬۸۰۰', 'tsm')
+        g.text(150, 68, 'زیان رفاهی = ۶۷۵', 'tsm')
+    if not compact():
+        g.arrow(130, 66, 72, 55, 'arr2', head=6)
     return g.svg('سهمیه تولید')
 
 
@@ -896,26 +943,28 @@ def fig_ext(kind='neg'):
         g.poly([(2500, 550), (3000, 600), (3000, 500)], 'dwl')
         g.fn(D0, 0, 6000, 'd'); g.fn(S0, 0, 6000, 's')
         g.fn(lambda q: 300 + 0.1 * q, 0, 5000, 'k')
-        g.text(6000, D0(6000), 'MB = تقاضا', 'td', 'start', 4, 16)
-        g.text(5200, 720, 'MPC (هزینه خصوصی)', 'ts', 'start', 10, 16)
-        g.text(4200, 720, 'MSC (هزینه اجتماعی)', 'tk', 'end', -10, 0)
+        g.text(6000, D0(6000), 'MB' if compact() else 'MB = تقاضا', 'td', 'start', 4, 16)
+        g.text(5200, 720, 'MPC' if compact() else 'MPC (هزینه خصوصی)', 'ts', 'start', 10, 16)
+        g.text(4200, 720, 'MSC' if compact() else 'MSC (هزینه اجتماعی)', 'tk', 'end', -10, 0)
         g.guide(2500, 550); g.guide(3000, 600, to_x=False); g.guide(3000, 500)
         g.ticky(550, fa(550)); g.ticky(500, fa(500)); g.ticky(600, fa(600))
         g.tickx(2500, fa(2500)); g.tickx(3000, fa(3000), dy=14)
         g.dot(2500, 550); g.dot(3000, 500, 'dots')
-        g.text(2500, 550, 'بهینه', 'tsm', 'end', -6, -8); g.text(3000, 500, 'بازار', 'tsm', 'start', 8, 16)
+        if not compact():
+            g.text(2500, 550, 'بهینه', 'tsm', 'end', -6, -8); g.text(3000, 500, 'بازار', 'tsm', 'start', 8, 16)
     else:
         g.poly([(3000, 600), (3500, 550), (3000, 500)], 'dwl')
         g.fn(D0, 0, 6000, 'd'); g.fn(S0, 0, 6000, 's')
         g.fn(lambda q: 900 - 0.1 * q, 1000, 6000, 'k')
-        g.text(6000, D0(6000), 'MPB (منفعت خصوصی)', 'td', 'end', 0, 22)
-        g.text(6000, 300, 'MSB (منفعت اجتماعی)', 'tk', 'start', 4, -2)
+        g.text(6000, D0(6000), 'MPB' if compact() else 'MPB (منفعت خصوصی)', 'td', 'end', 0, 22)
+        g.text(6000, 300, 'MSB' if compact() else 'MSB (منفعت اجتماعی)', 'tk', 'start', 4, -2)
         g.text(6000, S0(6000), 'MC', 'ts', 'start', 4, 4)
         g.guide(3500, 550); g.guide(3000, 600, to_x=False); g.guide(3000, 500)
         g.ticky(550, fa(550)); g.ticky(500, fa(500)); g.ticky(600, fa(600))
         g.tickx(3000, fa(3000)); g.tickx(3500, fa(3500), dy=14)
         g.dot(3500, 550); g.dot(3000, 500, 'dots')
-        g.text(3500, 550, 'بهینه', 'tsm', 'start', 8, -6); g.text(3000, 500, 'بازار', 'tsm', 'end', -6, 16)
+        if not compact():
+            g.text(3500, 550, 'بهینه', 'tsm', 'start', 8, -6); g.text(3000, 500, 'بازار', 'tsm', 'end', -6, 16)
     return g.svg('پیامد خارجی ' + ('منفی' if kind == 'neg' else 'مثبت'))
 
 
@@ -1665,3 +1714,47 @@ FIGS['g5_sub_split'] = fig_g5_sub_split
 FIGS['g5_tariff'] = fig_g5_tariff
 FIGS['g5_ext'] = fig_g5_ext
 FIGS['g5_edges'] = fig_g5_edges
+
+
+# Summary booklet
+# ----------------------------------------------------------------------------
+
+def fig_shifts4():
+    def mini():
+        return Graph(10, 10, w=250, h=205, ml=36, mr=12, mt=18, mb=30, xlabel='مقدار', ylabel='قیمت')
+    D = lambda q: 9 - 0.8 * q
+    S = lambda q: 1 + 0.8 * q
+
+    def panel(kind, new_curve, e1, lab0, lab1, cap):
+        g = mini()
+        e0 = (5, 5)
+        if kind == 'D':
+            g.fn(D, 0.5, 9.5, 'k2d'); g.fn(new_curve, 0.5, 9.5, 'd'); g.fn(S, 0.5, 9.5, 's')
+        else:
+            g.fn(D, 0.5, 9.5, 'd'); g.fn(S, 0.5, 9.5, 'k2s'); g.fn(new_curve, 0.5, 9.5, 's')
+        g.dot(*e0, 'dots'); g.dot(*e1)
+        g.text(e0[0], e0[1], mi('E', '0'), '', *lab0)
+        g.text(e1[0], e1[1], mi('E', '1'), '', *lab1)
+        return (g.svg(cap), cap)
+    a = panel('D', lambda q: 11 - 0.8 * q, (6.25, 6), ('end', -7, 16), ('start', 7, -7), 'تقاضا ↑ : قیمت ↑ و مقدار ↑')
+    b = panel('D', lambda q: 7 - 0.8 * q, (3.75, 4), ('start', 7, -7), ('end', -7, 16), 'تقاضا ↓ : قیمت ↓ و مقدار ↓')
+    c = panel('S', lambda q: -1 + 0.8 * q, (6.25, 4), ('end', -7, -7), ('start', 7, 16), 'عرضه ↑ : قیمت ↓ و مقدار ↑')
+    d = panel('S', lambda q: 3 + 0.8 * q, (3.75, 6), ('start', 7, 16), ('end', -7, -7), 'عرضه ↓ : قیمت ↑ و مقدار ↓')
+    return panels(a, b, c, d).replace('class="panels"', 'class="panels mini"')
+
+
+FIGS['shifts4'] = fig_shifts4
+
+
+def fig_elast_ext1():
+    g = Graph(10, 10, w=420, h=300, xlabel='مقدار', ylabel='قیمت')
+    g.line(2.5, 0, 2.5, 9, 'd')
+    g.line(4.8, 5, 9.4, 5, 'd')
+    g.text(2.5, 6.6, 'E = 0', 'tk', 'start', 10, 0)
+    g.text(2.5, 7.8, 'کاملاً بی‌کشش', 'tsm', 'start', 10, 0)
+    g.text(7.1, 5, 'E = ∞', 'tk', 'middle', 0, -22)
+    g.text(7.1, 5, 'کاملاً باکشش', 'tsm', 'middle', 0, 24)
+    return g.svg('حالت‌های حدی کشش')
+
+
+FIGS['elast_ext1'] = fig_elast_ext1
