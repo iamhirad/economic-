@@ -1758,3 +1758,173 @@ def fig_elast_ext1():
 
 
 FIGS['elast_ext1'] = fig_elast_ext1
+
+
+# ----------------------------------------------------------------------------
+# Quiz 1
+# ----------------------------------------------------------------------------
+LRI, PDI = '⁦', '⁩'   # keep signed numbers in a Persian label in left-to-right order
+
+
+def fig_qz1_ppf():
+    g = Graph(100, 112, w=560, h=420, ml=58, xlabel='برق (مگاوات)', ylabel='محصول گلخانه‌ای (تن)')
+    pts = [(0, 100), (20, 90), (60, 50), (85, 0)]
+    g.poly(pts + [(0, 0)], 'acc')
+    g.path(pts, 'k')
+    for x, y in ((20, 90), (60, 50), (40, 70), (40, 50)):
+        g.line(0, y, x, y, 'gd', 'mid'); g.line(x, 0, x, y, 'gd', 'mid')
+    for v in (50, 70, 90, 100):
+        g.ticky(v, fa(v))
+    for v in (20, 40, 60, 85):
+        g.tickx(v, fa(v))
+    for x, y in ((0, 100), (20, 90), (60, 50), (85, 0)):
+        g.dot(x, y)
+    g.text(0, 100, '(0, 100)', 'tsm', 'start', 10, -8)
+    g.text(20, 90, '(20, 90)', 'tsm', 'start', 8, -9)
+    g.text(60, 50, '(60, 50)', 'tsm', 'start', 8, -9)
+    g.text(85, 0, '(85, 0)', 'tsm', 'start', -4, -12)
+    g.dot(40, 70, 'dots'); g.text(40, 70, mi('M') + ' (40, 70)', 'tk', 'start', 9, -10)
+    g.dot(40, 50, 'dots'); g.text(40, 50, mi('N') + ' (40, 50)', 'tk', 'start', 9, 17)
+    g.dot(60, 70, 'dotx'); g.text(60, 70, mi('K') + ' (60, 70)', 'tk', 'start', 9, -10)
+    g.arrow(40, 51.5, 40, 68.5, 'arr', head=7)
+    g.text(40, 60, '۲۰ تن', 'tsm', 'end', -8, 4)
+    g.text(10, 95, 'شیب ' + LRI + '−0.5' + PDI, 'tsm', 'middle', 4, 28)
+    g.text(26, 62, 'شیب ' + LRI + '−1' + PDI, 'tsm', 'middle', 0, 4)
+    g.text(78, 30, 'شیب ' + LRI + '−2' + PDI, 'tsm', 'start', 6, 0)
+    g.text(18, 22, 'ناحیه شدنی', 'tsm', 'middle')
+    return g.svg('مرز امکانات تولید برق و محصولات گلخانه‌ای')
+
+
+def fig_qz1_demand():
+    g = Graph(195, 132, w=560, h=400, ml=58, xlabel='مقدار تقاضا (هزار نسخه در ماه)', ylabel='قیمت کتاب الکترونیکی (هزار تومان)')
+    g.fn(lambda q: 120 - 2 * q / 3, 0, 180, 'd', 40)
+    g.guide(120, 40); g.dot(120, 40)
+    g.dot(0, 120, 'dots'); g.dot(180, 0, 'dots')
+    for v in (40, 120):
+        g.ticky(v, fa(v))
+    for v in (120, 180):
+        g.tickx(v, fa(v))
+    g.text(120, 40, 'Q = 120 , P = 40', 'tk', 'start', 10, -9)
+    g.text(0, 120, 'عرض از مبدأ قیمت: ۱۲۰', 'tsm', 'start', 10, -6)
+    g.text(178, 26, 'عرض از مبدأ: ۱۸۰', 'tsm', 'middle')
+    g.text(60, 80, 'شیب ' + LRI + '−2/3' + PDI + ' = ' + LRI + '−1/b' + PDI, 'tsm', 'start', 12, -6)
+    g.text(150, 30, 'Q = 180 − 1.5P', 'td', 'start', 6, -14)
+    return g.svg('منحنی تقاضای کتاب الکترونیکی')
+
+
+def fig_qz1_tr():
+    g = Graph(125, 6200, w=560, h=380, ml=66, xlabel='قیمت (هزار تومان)', ylabel='درآمد کل (میلیون تومان)')
+    tr = lambda p: p * (180 - 1.5 * p)
+    g.fn(tr, 0, 120, 'k', 90)
+    g.line(0, 4800, 80, 4800, 'gd', 'mid')
+    for x, y in ((40, 4800), (80, 4800), (60, 5400)):
+        g.guide(x, y)
+        g.dot(x, y)
+    g.ticky(4800, fa(4800)); g.ticky(5400, fa(5400))
+    for v in (40, 60, 80, 120):
+        g.tickx(v, fa(v))
+    g.text(40, 4800, 'P = 40', 'tsm', 'end', -8, 20)
+    g.text(80, 4800, 'P = 80', 'tsm', 'start', 8, 20)
+    g.text(60, 5400, 'بیشینه: P = 60', 'tk', 'middle', 0, -12)
+    g.text(20, 2600, 'کم‌کشش', 'tsm'); g.text(100, 2600, 'باکشش', 'tsm')
+    return g.svg('درآمد کل بر حسب قیمت')
+
+
+def fig_qz1_shift():
+    D0 = lambda q: 120 - 2 * q / 3
+    D1 = lambda q: 126 - 2 * q / 3
+    S = lambda q: q / 3
+    g1 = Graph(200, 135, w=430, h=360, ml=52, xlabel='مقدار (هزار نسخه)', ylabel='قیمت (هزار تومان)')
+    g1.fn(D0, 0, 180, 'k2d', 20); g1.fn(D1, 0, 189, 'd', 20); g1.fn(S, 0, 195, 's', 20)
+    g1.path([(110, 34), (135, 34), (135, 48), (110, 48), (110, 34)], 'pl')
+    for x, v in ((120, 120), (180, 180), (189, 189)):
+        pass
+    g1.dot(0, 120, 'dots'); g1.dot(0, 126, 'dots'); g1.dot(180, 0, 'dots'); g1.dot(189, 0, 'dots')
+    g1.text(0, 126, '126', 'tsm', 'start', 10, -8)
+    g1.text(0, 120, '120', 'tsm', 'start', 10, 16)
+    g1.text(180, 0, '180', 'tsm', 'end', -4, -10)
+    g1.text(189, 0, '189', 'tsm', 'start', 6, -10)
+    g1.text(60, D0(60), mi('D', '0'), 'td', 'start', 8, 18)
+    g1.text(45, D1(45), mi('D', '1'), 'td', 'start', 8, -8)
+    g1.text(190, S(190), mi('S'), 'ts', 'start', 6, 4)
+    g1.text(122, 62, 'ناحیه بزرگ‌شده', 'tsm', 'middle')
+    g1.arrow(122, 56, 122, 49.5, 'arr2', head=6)
+    g2 = Graph(135, 47, xmin=110, ymin=34, w=430, h=360, ml=52, xlabel='مقدار (هزار نسخه)', ylabel='قیمت')
+    g2.fn(D0, 110, 125.5, 'k2d', 10); g2.fn(D1, 118.5, 135, 'd', 10); g2.fn(S, 110, 135, 's', 10)
+    e0, e1 = (120, 40), (126, 42)
+    g2.guide(*e0); g2.guide(*e1)
+    g2.dot(*e0, 'dots'); g2.dot(*e1)
+    g2.tickx(120, fa(120)); g2.tickx(126, fa(126))
+    g2.ticky(40, fa(40)); g2.ticky(42, fa(42))
+    g2.text(e0[0], e0[1], mi('E', '0') + ' (120, 40)', 'tk', 'end', -9, 18)
+    g2.text(e1[0], e1[1], mi('E', '1') + ' (126, 42)', 'tk', 'start', 10, -10)
+    g2.text(113, D0(113), mi('D', '0'), 'td', 'start', 6, -8)
+    g2.text(121, D1(121), mi('D', '1'), 'td', 'start', 6, -8)
+    g2.text(132, S(132), mi('S'), 'ts', 'start', 6, 4)
+    return panels((g1.svg('نمای کامل'), 'الف) نمای کامل: خط‌چین تقاضای قدیم، خط پیوسته تقاضای جدید. شیب هر دو <span class="ltr">−2/3</span> است.'),
+                  (g2.svg('نمای بزرگ‌شده'), 'ب) نمای بزرگ‌شده: تعادل از <span class="ltr">E<sub>0</sub> (120, 40)</span> به <span class="ltr">E<sub>1</sub> (126, 42)</span> می‌رود.'))
+
+
+def fig_qz1_ins():
+    g = Graph(215, 212, w=560, h=420, ml=58, xlabel='تعداد جلسات در سال', ylabel='قیمت یک جلسه (هزار تومان)')
+    g.poly([(80, 120), (160, 120), (160, 40)], 'dwl2')
+    g.poly([(80, 120), (120, 120), (120, 80)], 'dwl')
+    g.fn(lambda q: 200 - q, 0, 200, 'd', 4)
+    g.line(0, 120, 205, 120, 's')
+    for q, p in ((160, 40), (120, 80)):
+        g.line(0, p, q, p, 'pl', 'mid'); g.line(q, 0, q, 120, 'gd', 'mid')
+        g.dot(q, p); g.dot(q, 120, 'dots')
+    g.line(80, 0, 80, 120, 'gd', 'mid')
+    g.dot(80, 120, 'dotx')
+    g.dot(0, 200, 'dots'); g.dot(200, 0, 'dots')
+    for v in (40, 80, 120, 200):
+        g.ticky(v, fa(v))
+    for v in (80, 120, 160, 200):
+        g.tickx(v, fa(v))
+    g.text(80, 120, mi('E') + '* (80, 120)', 'tk', 'end', -10, -10)
+    g.text(205, 120, 'MC = 120', 'ts', 'end', 0, -9)
+    g.text(0, 200, '200', 'tsm', 'start', 10, -8)
+    g.text(30, 170, mi('D'), 'td', 'start', 8, -8)
+    g.text(30, 170, 'شیب ' + LRI + '−1' + PDI, 'tsm', 'start', 28, -8)
+    g.text(160, 40, 'Pb = 40', 'tsm', 'start', 8, 18)
+    g.text(120, 80, 'Pb = 80', 'tsm', 'start', 8, 18)
+    g.text(146, 100, 'DWL = ۳۲۰۰', 'tk', 'middle', 0, 4)
+    g.text(108, 109, 'DWL = ۸۰۰', 'tk', 'middle', 0, 4)
+    return g.svg('بیمه و مصرف مفرط')
+
+
+def fig_qz1_sub():
+    g = Graph(135, 292, w=560, h=440, ml=58, xlabel='تعداد جلسات در سال', ylabel='قیمت (هزار تومان)')
+    g.rect(0, 120, 100, 180, 'rev')
+    g.poly([(0, 100), (0, 120), (80, 120), (100, 100)], 'cs')
+    g.poly([(80, 120), (100, 120), (100, 100)], 'dwl')
+    g.fn(lambda q: 200 - q, 0, 130, 'd', 4)
+    g.fn(lambda q: 280 - q, 0, 130, 'k2d', 4)
+    g.line(0, 120, 100, 120, 's'); g.line(100, 120, 100, 288, 's')
+    g.line(0, 100, 100, 100, 'gd', 'mid'); g.line(0, 180, 100, 180, 'gd', 'mid'); g.line(80, 0, 80, 120, 'gd', 'mid')
+    g.line(100, 0, 100, 120, 'gd', 'mid')
+    for v in (100, 120, 180, 200, 280):
+        g.ticky(v, fa(v))
+    for v in (80, 100):
+        g.tickx(v, fa(v))
+    g.dot(100, 100); g.dot(100, 180); g.dot(80, 120, 'dotx')
+    g.text(100, 180, 'Ps = 180', 'tk', 'start', 9, -4)
+    g.text(100, 100, 'Pb = 100', 'tk', 'start', 10, -8)
+    g.text(80, 120, mi('E') + '*', 'tk', 'end', -9, 18)
+    g.text(26, 138, 'مازاد کلینیک‌ها ۶۰۰۰', 'tk', 'middle')
+    g.text(30, 110, 'سود بیماران ۱۸۰۰', 'tsm', 'middle', 0, 4)
+    g.text(112, 225, 'ظرفیت ۱۰۰', 'ts', 'start', 4, 0)
+    g.text(120, 62, mi('D'), 'td', 'start', 4, 4)
+    g.text(120, 162, mi('D') + ' + ۸۰', 'td', 'start', 4, -6)
+    g.text(52, 120, 'MC = 120', 'ts', 'start', 50, 14) if False else None
+    g.arrow(116, 128, 101.5, 118.5, 'arr2', head=6)
+    g.text(118, 128, 'DWL = ۲۰۰', 'tk', 'start', 2, 14)
+    return g.svg('یارانه با ظرفیت محدود')
+
+
+FIGS['qz1_ppf'] = fig_qz1_ppf
+FIGS['qz1_demand'] = fig_qz1_demand
+FIGS['qz1_tr'] = fig_qz1_tr
+FIGS['qz1_shift'] = fig_qz1_shift
+FIGS['qz1_ins'] = fig_qz1_ins
+FIGS['qz1_sub'] = fig_qz1_sub
