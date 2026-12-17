@@ -1928,3 +1928,90 @@ FIGS['qz1_tr'] = fig_qz1_tr
 FIGS['qz1_shift'] = fig_qz1_shift
 FIGS['qz1_ins'] = fig_qz1_ins
 FIGS['qz1_sub'] = fig_qz1_sub
+
+
+# ----------------------------------------------------------------------------
+# Macroeconomics notes (kalan) and problem set 4
+# ----------------------------------------------------------------------------
+def fig_k_returns():
+    f = lambda k: 10 * math.sqrt(k)
+    g = Graph(112, 118, w=560, h=380, ml=62, xlabel='سرمایه به ازای هر کارگر', ylabel='تولید به ازای هر کارگر')
+    g.fn(f, 0, 105, 'k', n=120)
+    for k0, cls in ((4, 'rev'), (64, 'dwl2')):
+        k1 = k0 + 12
+        g.poly([(k0, f(k0)), (k1, f(k0)), (k1, f(k1))], cls)
+        g.line(k0, f(k0), k1, f(k0), 'gd', 'mid'); g.line(k1, f(k0), k1, f(k1), 'gd', 'mid')
+        g.dot(k0, f(k0)); g.dot(k1, f(k1))
+    g.text(16, f(4), '۱۲ واحد سرمایه بیشتر', 'tl', 'start', 6, 16)
+    g.text(17, 30, '۲۰ واحد تولید بیشتر', 'tg', 'start', 6, 0)
+    g.text(70, f(64) - 2, '۱۲ واحد سرمایه بیشتر', 'tl', 'middle', 0, 16)
+    g.text(77, 84, '۷ واحد تولید بیشتر', 'tw', 'start', 6, 0)
+    g.text(30, 95, 'کشور فقیر (سرمایه کم): رشد سریع', 'tb', 'middle')
+    g.text(82, 108, 'کشور ثروتمند: رشد کند', 'tb', 'middle')
+    for x in (4, 16, 64, 76):
+        g.tickx(x, fa(x), dy=0)
+    return g.svg('بازده نزولی سرمایه')
+
+
+def _md(m, shift=0):
+    return 400 / (m - shift) - 2
+
+
+def fig_k_md():
+    g = Graph(150, 12, w=520, h=360, ml=56, xlabel='مقدار تقاضای پول', ylabel='نرخ بهره (درصد)')
+    g.fn(lambda m: _md(m), 30, 120, 'd')
+    g.fn(lambda m: _md(m, 30), 60, 145, 'd')
+    g.text(120, _md(120), mi('M', 'D') + '(' + mi('Y', 0) + ')', 'td', 'start', 4, 14)
+    g.text(145, _md(145, 30), mi('M', 'D') + '(' + mi('Y', 1) + ')', 'td', 'start', 4, 14)
+    g.arrow(62, _md(62), 88, _md(62), 'arr2', head=6)
+    g.text(75, _md(62), 'درآمد بیشتر', 'tm halo', 'middle', 0, -10)
+    g.line(0, 6, 80, 6, 'gd', 'mid'); g.dot(50, 6); g.dot(80, 6)
+    g.ticky(6, fa(6)); g.tickx(50, fa(50)); g.tickx(80, fa(80))
+    return g.svg('تقاضای پول')
+
+
+def fig_k_mm():
+    g = Graph(130, 12.5, w=400, h=340, ml=50, mr=22, xlabel='مقدار پول', ylabel='نرخ بهره (درصد)')
+    g.fn(_md, 30, 120, 'd')
+    g.line(50, 0, 50, 11.8, 's'); g.line(80, 0, 80, 11.8, 'k2s')
+    g.text(50, 11.8, mi('M', 'S'), 'ts', 'end', -4, 6); g.text(80, 11.8, mi('M', 'S') + '′', 'ts', 'start', 4, 6)
+    g.text(120, _md(120), mi('M', 'D'), 'td', 'start', 4, 14)
+    g.arrow(54, 10.5, 76, 10.5, 'arr2', head=6)
+    g.line(0, 6, 50, 6, 'gd', 'mid'); g.line(0, 3, 80, 3, 'gd', 'mid')
+    g.dot(50, 6); g.dot(80, 3)
+    g.ticky(6, fa(6)); g.ticky(3, fa(3)); g.tickx(50, fa(50)); g.tickx(80, fa(80))
+    a = g.svg('تعادل بازار پول و سیاست پولی انبساطی')
+    h = Graph(260, 1.45, w=400, h=340, ml=50, mr=22, xlabel='مقدار پول', ylabel='ارزش پول')
+    h.fn(lambda m: 100 / m, 72, 255, 'd')
+    h.line(100, 0, 100, 1.36, 's'); h.line(200, 0, 200, 1.36, 'k2s')
+    h.text(100, 1.36, mi('M', 'S'), 'ts', 'end', -4, 6); h.text(200, 1.36, mi('M', 'S') + '′', 'ts', 'start', 4, 6)
+    h.text(255, 100 / 255, mi('M', 'D'), 'td', 'start', 4, -4)
+    h.line(0, 1, 100, 1, 'gd', 'mid'); h.line(0, 0.5, 200, 0.5, 'gd', 'mid')
+    h.dot(100, 1); h.dot(200, 0.5)
+    h.text(100, 1, 'P = ۱', 'tb halo', 'start', 8, -8); h.text(200, 0.5, 'P = ۲', 'tb halo', 'start', 8, -8)
+    h.ticky(1, fa(1)); h.ticky(0.5, '۱/۲'); h.tickx(100, fa(100)); h.tickx(200, fa(200))
+    b = h.svg('ارزش پول و سطح قیمت‌ها')
+    return panels((a, 'الف) بازار پول: افزایش عرضه پول نرخ بهره را پایین می‌آورد'),
+                  (b, 'ب) نظریه مقداری: دو برابر شدن پول، ارزش پول را نصف و قیمت‌ها را دو برابر می‌کند'))
+
+
+def fig_ps4_gdp():
+    g = Graph(3.2, 950, w=520, h=340, ml=58, xlabel='سال', ylabel='دلار')
+    data = [(2020, 200, 200), (2021, 400, 400), (2022, 800, 400)]
+    for i, (yr, nom, real) in enumerate(data):
+        x = i + 0.25
+        g.rect(x, 0, x + 0.3, nom, 'rev'); g.rect(x + 0.32, 0, x + 0.62, real, 'ps')
+        g.text(x + 0.15, nom, fa(nom), 'tb', 'middle', 0, -6); g.text(x + 0.47, real, fa(real), 'tb', 'middle', 0, -6)
+        g.tickx(x + 0.31, str(yr).translate(FA_DIGITS))
+        defl = 100 * nom / real
+        g.text(x + 0.31, 900, 'شاخص ' + fa(round(defl)), 'tm', 'middle')
+    g.text(0.25, 720, 'سبز: GDP اسمی', 'tg', 'start'); g.text(0.25, 650, 'آبی: GDP حقیقی (قیمت‌های ۲۰۲۰)', 'ts', 'start')
+    for v in (200, 400, 800):
+        g.ticky(v, fa(v))
+    return g.svg('GDP اسمی و حقیقی سرزمین شیر و عسل')
+
+
+FIGS['k_returns'] = fig_k_returns
+FIGS['k_md'] = fig_k_md
+FIGS['k_mm'] = fig_k_mm
+FIGS['ps4_gdp'] = fig_ps4_gdp
