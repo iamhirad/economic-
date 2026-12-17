@@ -202,7 +202,7 @@ MARK = ('<svg class="mast-mark" viewBox="0 0 92 92" aria-hidden="true" xmlns="ht
         '<circle cx="50" cy="44" r="5" fill="currentColor"/></svg>')
 
 
-def masthead(pdf_href, ps_href='ps01/', ps2_href='ps02/', ps3_href='ps03/', g5_href='fasl5-masahat/', sum_href='kholase/', q1_href='quiz1/'):
+def masthead(pdf_href, ps_href='ps01/', ps2_href='ps02/', ps3_href='ps03/', g5_href='fasl5-masahat/', sum_href='kholase/', q1_href='quiz1/', ps4_href='ps04/', kalan_href='kalan/'):
     return f'''<header class="mast">
 {MARK}
 <div class="mast-text">
@@ -217,6 +217,8 @@ def masthead(pdf_href, ps_href='ps01/', ps2_href='ps02/', ps3_href='ps03/', g5_h
 <a class="btn" href="{ps2_href}">پاسخ تمرین سری دوم</a>
 <a class="btn" href="{ps3_href}">پاسخ تمرین سری سوم</a>
 <a class="btn" href="{q1_href}">پاسخ کوییز اول</a>
+<a class="btn" href="{kalan_href}">جزوه اقتصاد کلان</a>
+<a class="btn" href="{ps4_href}">پاسخ تمرین سری چهارم</a>
 <a class="btn" href="{g5_href}">راهنمای مساحت‌های فصل ۵</a>
 <button class="btn" type="button" id="toggle-sol">باز کردن همه پاسخ‌ها</button>
 </div>
@@ -278,10 +280,10 @@ def head_bits(extra_css=''):
             f'<style>{KATEX_CSS}\n{STYLE}\n{extra_css}</style>\n')
 
 
-def web_body(content, entries, pdf_href, ps_href='ps01/', ps2_href='ps02/', ps3_href='ps03/', g5_href='fasl5-masahat/', sum_href='kholase/', q1_href='quiz1/'):
+def web_body(content, entries, pdf_href, ps_href='ps01/', ps2_href='ps02/', ps3_href='ps03/', g5_href='fasl5-masahat/', sum_href='kholase/', q1_href='quiz1/', ps4_href='ps04/', kalan_href='kalan/'):
     toc = toc_web(entries)
     return f'''<div class="book" dir="rtl" lang="fa">
-{masthead(pdf_href, ps_href, ps2_href, ps3_href, g5_href, sum_href, q1_href)}
+{masthead(pdf_href, ps_href, ps2_href, ps3_href, g5_href, sum_href, q1_href, ps4_href, kalan_href)}
 <div class="layout">
 <nav class="toc" aria-label="فهرست مطالب"><h2>فهرست مطالب</h2>{toc}</nav>
 <main>
@@ -336,7 +338,7 @@ def write_outputs(content, entries, pages=None):
     index = full_doc(head_bits(), web_body(content, entries, pdf_rel))
     (REPO / 'index.html').write_text(index, encoding='utf-8')
     site = 'https://iamhirad.github.io/economic-/'
-    artifact = head_bits() + web_body(content, entries, pdf_gh, site + 'ps01/', site + 'ps02/', site + 'ps03/', site + 'fasl5-masahat/', site + 'kholase/', site + 'quiz1/')
+    artifact = head_bits() + web_body(content, entries, pdf_gh, site + 'ps01/', site + 'ps02/', site + 'ps03/', site + 'fasl5-masahat/', site + 'kholase/', site + 'quiz1/', site + 'ps04/', site + 'kalan/')
     (OUT / 'artifact.html').write_text(artifact, encoding='utf-8')
     pr = full_doc(head_bits(), print_body(content, entries, pages), 'print')
     (OUT / 'print.html').write_text(pr, encoding='utf-8')

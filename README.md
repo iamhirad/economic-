@@ -10,6 +10,8 @@
 - **پاسخ تمرین سری سوم:** https://iamhirad.github.io/economic-/ps03/ ([PDF](ps03/ps03-pasokh.pdf))
 - **پاسخ کوییز اول:** https://iamhirad.github.io/economic-/quiz1/ ([PDF](quiz1/quiz1-pasokh.pdf)) · مرز امکانات تولید، بازیابی تقاضا و بیشینه‌سازی درآمد، بیمه درمان و یارانه با ظرفیت محدود
 - **راهنمای مساحت‌های فصل ۵:** https://iamhirad.github.io/economic-/fasl5-masahat/ ([PDF](fasl5-masahat/fasl5-masahat.pdf)) · محاسبه مازاد مصرف‌کننده و تولیدکننده، سهم دولت و زیان رفاهی در همه سیاست‌های فصل ۵ و حالت‌های کاملاً بی‌کشش و کاملاً باکشش
+- **جزوه اقتصاد کلان (بخش دوم درس):** https://iamhirad.github.io/economic-/kalan/ ([PDF](kalan/jozve-eghtesad-kalan.pdf))
+- **پاسخ تمرین سری چهارم:** https://iamhirad.github.io/economic-/ps04/ ([PDF](ps04/ps04-pasokh.pdf))
 
 ## محتوا
 
@@ -41,6 +43,8 @@ python3 build_ps.py ps02    # صفحه و PDF پاسخ تمرین سری دوم 
 python3 build_ps.py ps03    # پاسخ تمرین سری سوم (منبع: src/ps/ps03.html)
 python3 build_ps.py quiz1   # پاسخ کوییز اول (منبع: src/ps/quiz1.html)
 python3 build_ps.py fasl5-masahat  # راهنمای مساحت‌های فصل ۵ (منبع: src/guides/fasl5-masahat.html)
+python3 build_ps.py kalan   # جزوه اقتصاد کلان (منبع: src/guides/kalan.html)
+python3 build_ps.py ps04    # پاسخ تمرین سری چهارم (منبع: src/ps/ps04.html)
 python3 build_ps.py --no-pdf  # فقط صفحه‌های وب همه تمرین‌ها (بدون ساخت دوباره PDF)
 python3 build_summary.py    # خلاصه جزوه (منبع: src/summary/summary.html)
 ```
